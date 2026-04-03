@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta
+    name="description"
+    content="DebtQuest is a game-like student money app with streaks, quests, and hero progression."
+  >
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="DebtQuest">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>DebtQuest</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top, rgba(34, 211, 238, 0.16), transparent 32%),
+        radial-gradient(circle at bottom left, rgba(79, 70, 229, 0.32), transparent 28%),
+        linear-gradient(180deg, #081120 0%, #0f172a 45%, #111827 100%);
+      font-family: "Space Grotesk", system-ui, sans-serif;
+    }
+
+    #boot-screen {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      z-index: 9999;
+      transition: opacity 280ms ease, visibility 280ms ease;
+    }
+
+    #boot-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .boot-card {
+      width: min(88vw, 420px);
+      padding: 28px 24px;
+      border-radius: 34px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.10), rgba(23,32,54,0.82));
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+      text-align: center;
+      color: white;
+      backdrop-filter: blur(14px);
+    }
+
+    .mark {
+      width: 94px;
+      height: 94px;
+      margin: 0 auto 18px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 54%, #22d3ee 100%);
+      box-shadow: 0 20px 48px rgba(79, 70, 229, 0.42);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mark::before {
+      content: "✦";
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 16px;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .mark::after {
+      content: "↗";
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #f8d66d, #f59e0b);
+      color: #081120;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .shield {
+      position: absolute;
+      inset: 18px 20px 28px;
+      border-radius: 18px 18px 28px 28px;
+      background: rgba(255,255,255,0.95);
+      clip-path: polygon(50% 0%, 100% 10%, 100% 65%, 50% 100%, 0% 65%, 0% 10%);
+      opacity: 0.92;
+    }
+
+    .title {
+      font-size: clamp(32px, 5vw, 42px);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin: 0;
+    }
+
+    .subtitle {
+      margin: 10px 0 0;
+      color: #a7b7d1;
+      font-size: 15px;
+    }
+
+    .loader {
+      width: 190px;
+      height: 8px;
+      margin: 24px auto 0;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12);
+      overflow: hidden;
+    }
+
+    .loader span {
+      display: block;
+      height: 100%;
+      width: 55%;
+      background: linear-gradient(90deg, #22d3ee, #4f46e5, #7c3aed);
+      border-radius: inherit;
+      animation: debtquest-load 1.15s ease-in-out infinite;
+    }
+
+    @keyframes debtquest-load {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(220%); }
+    }
+  </style>
+</head>
+<body>
+  <div id="boot-screen">
+    <div class="boot-card">
+      <div class="mark">
+        <div class="shield"></div>
+      </div>
+      <h1 class="title">DebtQuest</h1>
+      <p class="subtitle">Play your budget. Beat your debt.</p>
+      <div class="loader"><span></span></div>
+    </div>
+  </div>
+  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var boot = document.getElementById('boot-screen');
+      if (boot) {
+        boot.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isCurrentUser(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function ownsNewDoc() {
+      return isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    function ownsExistingDoc() {
+      return isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    match /users/{userId} {
+      allow create, update: if isCurrentUser(userId)
+                            && request.resource.data.uid == request.auth.uid;
+      allow read, delete: if isCurrentUser(userId);
+    }
+
+    match /expenses/{expenseId} {
+      allow create: if ownsNewDoc();
+      allow read, delete: if ownsExistingDoc();
+      allow update: if ownsExistingDoc() && ownsNewDoc();
+    }
+
+    match /debts/{debtId} {
+      allow create: if ownsNewDoc();
+      allow read, delete: if ownsExistingDoc();
+      allow update: if ownsExistingDoc() && ownsNewDoc();
+    }
+
+    match /goals/{goalId} {
+      allow create: if ownsNewDoc();
+      allow read, delete: if ownsExistingDoc();
+      allow update: if ownsExistingDoc() && ownsNewDoc();
+    }
+  }
+}

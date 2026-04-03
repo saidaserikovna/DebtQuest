@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1087413216668",
+    "project_id": "debtquest-61e20",
+    "storage_bucket": "debtquest-61e20.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1087413216668:android:0bef4bdcbf6b914fb45459",
+        "android_client_info": {
+          "package_name": "com.debtquest.game"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDrFMJcyaRJxvo3WI7I8LWvCzALGcB8U7Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
